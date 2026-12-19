@@ -1,0 +1,1055 @@
+% Standalone preprint source. Compile with pdfLaTeX, at least twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype,xcolor,fancyhdr,placeins}
+\definecolor{navy}{HTML}{16374C}
+\definecolor{accent}{HTML}{08625B}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=accent,urlcolor=accent,
+  pdftitle={Transversality for digit deletion on the pq-adic integers: counterexamples and a positive entropy theorem},
+  pdfkeywords={Furstenberg, Glasscock Moreira Richter Question 5.9, transversality, digit deletion, Hausdorff dimension, positive entropy, sumsets},pdfauthor={Timofei Iuzhakov},
+  pdfsubject={Hausdorff dimensions of intersections and sumsets in composite bases}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{navy}Transversality for digit deletion}
+\fancyhead[R]{\footnotesize\color{navy}T. Iuzhakov}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\linespread{1.045}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.74}
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=5000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\UB}{\overline{\dim}_{\mathrm B}}
+\newcommand{\Bd}{\dim_{\mathrm B}}
+\newcommand{\Pk}{\dim_{\mathrm P}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\past}{\mathcal P}
+\newcommand{\fut}{\mathcal F}
+\newcommand{\LMP}{\mathrm{LMP}}
+\newcommand{\Proj}{\operatorname{pr}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\begin{center}
+  {\large\scshape\color{accent}Timofei Iuzhakov\par}
+  \vspace{13pt}
+  {\LARGE\bfseries\color{navy}Transversality for digit deletion\\[3pt]
+   on the \(pq\)-adic integers\par}
+  \vspace{7pt}
+  {\large Counterexamples and a positive entropy theorem\par}
+  \vspace{12pt}
+  {\small Version 1.0.0 \quad $\cdot$ \quad 19 December 2026\par}
+\end{center}
+\thispagestyle{plain}
+\begin{abstract}
+Let $D_p$ and $D_q$ extend integer division with remainder discarded
+to $\Z_{pq}$. We answer both parts of Question~5.9 of Glasscock,
+Moreira and Richter in the negative. Whenever the prime divisor sets
+of $p$ and $q$ differ, we construct compact sets $X,Y$ with
+$D_pX=X$, $D_qY=Y$ and Hausdorff dimensions adding to one for which
+$\HH(X\cap Y)>0$ and $\HH(X+Y)<1$. For coprime bases we give exact
+formulas for both dimensions, including an example in $\Z_6$ with a
+prescribed ternary Cantor set. The construction encodes arbitrary
+compact data in one coordinate while the digits deleted in the other
+have zero entropy.
+
+For coprime bases, positive entropy in both deleted digit processes
+implies the proposed bounds for every unit multiple and translate.
+The key is an exact dimension formula for ergodic measures. An
+alternating walk between the two ends of a digit word converts a
+failure of this formula into a contradiction to the convolution
+theorem of Lindenstrauss, Meiri and Peres.
+\end{abstract}
+
+\section{The question and the results}\label{intro}
+For an integer $R>1$ let $\Z_R=\varprojlim_n\Z/R^n\Z$. Two distinct
+points have distance $R^{-n}$ if $n$ is the greatest depth at which
+their residues agree. A depth-$n$ cylinder has diameter $R^{-n}$ and
+normalized Haar measure $R^{-n}$. Thus $\HH\Z_R=1$. For a divisor
+$c>1$ of $R$, let $[z]_{c,n}$ denote the representative of $z$
+modulo $c^n$ in $[0,c^n)$. Define
+\[
+  D_c z=\frac{z-[z]_{c,1}}{c},\qquad
+  D_c^n z=\frac{z-[z]_{c,n}}{c^n}.
+\]
+Division here is unique in the image of multiplication by $c^n$,
+as is clear on the prime-adic factors. The maps are continuous
+and $D_c$ extends $j\mapsto\lfloor j/c\rfloor$ on the integers.
+We read digits from least to most significant.
+
+Set $R=pq$ with integers $p,q>1$. Glasscock, Moreira and
+Richter~\cite[\S5.7, Question~5.9]{GMR} ask about closed nonempty
+$X,Y\subseteq\Z_R$ for which $D_pX\subseteq X$ and $D_qY\subseteq Y$.
+If $p$ and $q$ are multiplicatively independent, are the following
+assertions valid, with $x=\HH X$ and $y=\HH Y$?
+\begin{align}
+  \HH(X\cap Y)&\le\max\{x+y-1,0\},\label{intq}\\
+  \HH(X+Y)&=\min\{x+y,1\}.\label{sumq}
+\end{align}
+They attribute \eqref{intq} to Furstenberg~\cite[Conjecture~3]{Fur}.
+See also the discussion following Proposition~5.5 in the journal
+version of Lagarias~\cite[p.~587]{Lagarias}. The question uses
+separate invariance of two sets. Requiring a single closed set to be
+invariant under both maps is a different problem. In particular,
+our examples concern the digit deletions denoted by $\mathfrak R_p$
+and $\mathfrak R_q$ in~\cite{GMR}.
+
+\begin{theorem}[Simultaneous counterexamples]\label{neg}
+Suppose that the sets of prime divisors of $p$ and $q$ differ.
+There are nonempty compact sets $X,Y\subseteq\Z_R$ such that
+\[
+  D_pX=X,\qquad D_qY=Y,\qquad x+y=1,
+  \qquad \HH(X\cap Y)>0,\qquad \HH(X+Y)<1 .
+\]
+If $p,q$ are coprime, one may take
+\[
+  x=\frac{\log q}{2\log R},\quad y=1-x,\quad
+  \HH(X\cap Y)=\frac{x}{2},\quad \HH(X+Y)=1-\frac{x}{2}.
+\]
+\end{theorem}
+
+Different prime divisor sets imply multiplicative independence.
+The hypothesis covers $(2,6)$ and $(6,15)$ as well as all coprime
+pairs. It leaves out, for example, $(6,12)$.
+
+\paragraph{The base-six example.}
+In $\Z_6=\Z_2\times\Z_3$ let $\Sigma$ consist of the $3$-adic integers
+whose digits belong to $\{0,1\}$. One may prescribe $Y=\Z_2\times\Sigma$.
+For $b=\log_6 3$ and $\beta=\log_3 2$, we construct a compact $X$
+with $D_2X=X$ and
+\begin{equation}\label{six}
+ x=b(1-\beta),\qquad y=1-x,\qquad
+ \HH(X\cap Y)=b\beta(1-\beta),\qquad
+ \HH(X+Y)=1-b\beta(1-\beta).
+\end{equation}
+The ternary restriction is the one arising in Erd\H{o}s's question
+on the digits of powers of two~\cite{Lagarias}. The constructed $X$
+has no prescribed orbit of powers of two, so \eqref{six} gives no
+conclusion about such an orbit.
+
+\subsection{Positive entropy in the deleted digits}
+Write $\pi_c:\Z_R\to\Z_c$ for the natural projection. The successive
+digits removed by $D_c$ are exactly the digits of $\pi_c z$.
+If $D_c F\subseteq F$ for a nonempty compact $F$, they form a
+one-sided subshift. Denote its topological entropy by
+\[
+ h_c(F)=\lim_{n\to\infty}\frac1n
+       \log\#\{[z]_{c,n}:z\in F\}.
+\]
+The limit exists by submultiplicativity of the prefix counts.
+Logarithms without a subscript are natural. We write $\UB$, $\Bd$
+and $\Pk$ for upper box, box and packing dimension, respectively.
+
+\begin{theorem}[Positive entropy]\label{pos}
+Let $p,q$ be coprime. Let $Y\subseteq\Z_R$ be nonempty and compact,
+$D_qY\subseteq Y$, with $h_q(Y)>0$. Then
+\begin{equation}\label{setdim}
+  \HH Y=\Pk Y=\Bd Y=\frac{\log p+h_q(Y)}{\log R}.
+\end{equation}
+If also $X$ is nonempty and compact, $D_pX\subseteq X$ and
+$h_p(X)>0$, then for every unit $u\in\Z_R^\times$ and $z\in\Z_R$,
+\begin{equation}\label{trans}
+ \UB\bigl(X\cap(uY+z)\bigr)\le x+y-1,\qquad \HH(X+uY)=1.
+\end{equation}
+\end{theorem}
+
+In these hypotheses $x+y>1$. The two assertions follow from a
+measure statement that also gives exact dimensionality for the
+convolution. A probability is \emph{exact-dimensional} of dimension
+$d$ if the negative logarithm of the mass of the depth-$m$ cylinder
+containing a sampled point, divided by $m\log R$, tends to $d$
+almost surely.
+
+\begin{theorem}[Information in the other coordinate]\label{measure}
+Let $p,q$ be coprime. Suppose $\mu$ is an ergodic $D_q$-invariant
+probability on $\Z_R$, and its process of deleted digits has entropy
+rate $h>0$. For a random point with law $\mu$, let $C_m,W_m$ be its
+residues modulo $p^m,q^m$ respectively. At the sampled values,
+almost surely,
+\begin{equation}\label{fullinfo}
+  -\log\Prb(C_m)=m\log p+o(m),\qquad
+  -\log\Prb(C_m\mid W_m)=m\log p+o(m).
+\end{equation}
+In particular $\mu$ is exact-dimensional of dimension
+$(\log p+h)/\log R$. If $\lambda$ satisfies the analogous hypotheses
+for $D_p$, then for every fixed unit $u$ the law of $A+uB$ for
+independent $A\sim\lambda$, $B\sim\mu$ is exact-dimensional of
+dimension one.
+\end{theorem}
+
+\paragraph{Why the two regimes differ.}
+When $p$ and $q$ are coprime, $D_p$ shifts the $p$-digits and acts
+by an isometry on the other coordinate once the first digit is
+specified. In Section~\ref{encoding} we prescribe a compact subset of
+that second coordinate by making very long words with a marked cut.
+All but a controlled collection of positions give negligible
+complexity in the second coordinate. The first coordinate has zero
+entropy throughout. Sections~\ref{masks} and~\ref{shared} use this
+freedom to prove Theorem~\ref{neg}.
+
+With positive entropy, a word of length $L$ still carries essentially
+$Lh$ units of information when either endpoint of its action on
+the other coordinate is given. If many starting points occupied
+too few residue classes, alternating forward and backward transitions
+would confine long signed sums to too few possibilities.
+Sections~\ref{words}--\ref{walk} pass from these sums to a
+full-entropy joining on the circle. Theorem~1.8 of Lindenstrauss,
+Meiri and Peres~\cite{LMP} rules out the resulting entropy deficit.
+Section~\ref{finish} concludes the proofs.
+
+\section{Prescribing a compact projection}\label{encoding}
+
+For this construction write $q=rs$, where $r>1$ is the largest
+divisor of $q$ coprime to $p$. Thus $(r,ps)=1$ and $s\mid p^C$
+for some integer $C\ge1$. The coprime case is $s=1$, in which all
+conditions modulo powers of $s$ are vacuous. The Chinese remainder
+theorem gives a topological ring isomorphism
+\[
+  \Z_R=\Z_p\times\Z_r,\qquad
+  z=(c,t).
+\]
+A cylinder of depth $n$ prescribes $c$ modulo $(ps)^n$ and $t$
+modulo $r^n$. We always use the native base-$p$ and base-$r$ metrics
+when taking dimensions in the separate factors. In these coordinates
+\begin{equation}\label{shift}
+ D_p^n(c,t)=\left(\frac{c-[c]_{p,n}}{p^n},
+                   \frac{t-[c]_{p,n}}{p^n}\right).
+\end{equation}
+The second division is by a unit.
+
+If $\UB\pi_p X=0$, then for each nonempty $E\subseteq X$,
+\begin{equation}\label{lift}
+ \HH E=\theta\,\HH\pi_r E,\qquad \theta=\frac{\log r}{\log R}.
+\end{equation}
+Indeed, projection sends depth-$n$ cylinders into depth-$n$
+cylinders. Conversely a depth-$n$ cylinder in $\Z_r$ lifts inside
+$X$ to at most $\exp(o(n))$ cylinders of depth $n$, since it
+suffices to know $c$ modulo $p^{(1+C)n}$. The comparison of
+Hausdorff covers in both directions gives \eqref{lift}. Cylinders
+may be used throughout since every set of positive diameter lies in
+a cylinder of that diameter. The same count gives the corresponding
+upper box statement.
+
+\begin{lemma}[Prescribing the second projection]\label{prescribe}
+Fix an integer $d\ge1$. There are a continuous map $w:\Z_r\to\Z_p$
+and a compact set $Z\subseteq\Z_r$ with $\UB Z=0$ such that
+every nonempty compact $T\subseteq\Z_r$ admits a compact $X(T)$ with
+\begin{align}
+  D_p X(T)&=X(T),\qquad \UB\pi_p X(T)=0,\label{xzero}\\
+  \{(w(t),t):t\in T\}&\subseteq X(T),\label{graph}\\
+  \pi_r X(T)&\subseteq Z\ \cup\
+       \bigcup_{a\in\Z,\ u\in\Z[1/p]}(p^aT+u).\label{orbit}
+\end{align}
+For every $m\ge0$, the residue of $w(t)$ modulo $s^{m+d}$ is
+determined by $t\bmod r^m$. In particular
+$\HH X(T)=\theta\,\HH T$.
+\end{lemma}
+
+\begin{proof}
+We construct finite base-$p$ words. A word of length $L$ is identified
+with its integer value in $[0,p^L)$, keeping its high zero digits.
+A cut after $\ell$ digits exposes the tail $D_p^\ell W$.
+Put
+\[
+ N_j=j(j+1)/2,\qquad L_0=10(C+1)(d+1),\qquad \ell_0=0 .
+\]
+At stage $j$ the words have common length $L_j$ and are divisible by
+$r^{N_j}$. There are two auxiliary words, $0$ and $B_j$, and a marked
+word $W_j(t)$ for each residue $t\bmod r^{N_j}$. We require
+\begin{equation}\label{invariants}
+ B_j/r^{N_j}\equiv1\pmod r,\qquad
+ D_p^{\ell_j}W_j(t)\equiv t\pmod{r^{N_j}}.
+\end{equation}
+Begin with $B_0=1$, $W_0(0)=0$. The designation of a word is kept
+even when two values agree.
+
+\smallskip\noindent\emph{Auxiliary strings.}
+Let $m_j$ be the least integer with $p^{m_j}\ge r^{j+2}$, put
+$e_j=\varphi(r^{j+2})$ and $M_j=e_j\lceil L_j/e_j\rceil$.
+In a string of zeros place slots of length $L_j$ at positions
+\[
+ ((p-1)i+v)M_j+i,\quad
+ 0\le i<m_j,\qquad 0\le v<p-1 .
+\]
+They are disjoint, and the length $A_j$ ending just after the last
+slot satisfies
+\[
+     L_j\le A_j\le(p-1)m_j(L_j+e_j).
+\]
+Each slot holds $0$ or $B_j$. If $d_i$ of the slots in group $i$
+hold $B_j$, the value of the string is congruent to
+\[
+      B_j\sum_{i=0}^{m_j-1}d_i p^i \pmod{r^{N_{j+1}+1}} .
+\]
+Indeed, the slot positions are $i$ modulo $e_j$, Euler's theorem
+applies modulo $r^{j+2}$, and $N_{j+1}+1=N_j+j+2$.
+The digits $d_i$ run independently from $0$ to $p-1$. By
+\eqref{invariants} the strings realize every multiple of $r^{N_j}$
+modulo $r^{N_{j+1}+1}$. A shift of the entire string by any number
+of positions preserves this property.
+
+\smallskip\noindent\emph{Words at the next stage.}
+Take $L_{j+1}=2A_j+L_j$ and $\ell_{j+1}=A_j+\ell_j$.
+For a target $t\bmod r^{N_{j+1}}$ write $W=W_j(t\bmod r^{N_j})$.
+Use a low string $U$ and a high string $V$ to form
+\begin{align*}
+ W_{j+1}(t)&=U+p^{A_j}W+p^{A_j+L_j}V,\\
+ D_p^{\ell_{j+1}}W_{j+1}(t)&=D_p^{\ell_j}W+p^{L_j-\ell_j}V.
+\end{align*}
+First choose $V$ to make the second line equal to $t$ modulo
+$r^{N_{j+1}}$. The required correction vanishes modulo $r^{N_j}$.
+Then choose $U$ to make the first line divisible by $r^{N_{j+1}}$.
+For $B_{j+1}$ use just a low string with value $r^{N_{j+1}}$
+modulo $r^{N_{j+1}+1}$. Take $W_{j+1}(0)=0$ and fix all choices
+before specifying $T$.
+
+The growth estimates we need are
+\begin{equation}\label{sizes}
+ L_j\ge 3^j L_0,\qquad L_j-\ell_j=(L_j+L_0)/2,\qquad
+ \log L_j=O_{p,r,C,d}(1+j\log(j+2))=o(N_j).
+\end{equation}
+The first two follow from the recursions. For the third,
+$L_{j+1}\le K(j+2)(L_j+r^{j+2})$ for a fixed $K$.
+Iterate this inequality with $\max(L_j,r^{j+2})$ in place of
+$L_j$, increasing $K$ if necessary.
+
+\smallskip\noindent\emph{The graph and its invariant extension.}
+For each $t\in\Z_r$ the tails from the marked cuts have nested
+base-$p$ prefixes. They define $w(t)\in\Z_p$. If
+$N_j\le m<N_{j+1}$ then $L_j-\ell_j\ge C(N_{j+1}+d)$ by
+\eqref{sizes} and the choice of $L_0$. Thus $t\bmod r^m$ specifies
+$w(t)$ modulo $s^{m+d}$. Nested prefixes of unbounded length also
+give continuity when $s=1$.
+
+Embed the word values diagonally in $\Z_R$. Let $X(T)$ be the set
+of all limits of
+\[
+   D_p^{k_i} W_{J_i}(t_i\bmod r^{N_{J_i}}),\qquad
+   t_i\in T,\quad J_i\to\infty,\quad k_i\to\infty .
+\]
+It is the intersection over $m$ of the closures obtained by allowing
+$J_i,k_i\ge m$, hence compact. Taking $k_i=\ell_{J_i}$ and $t_i=t$
+proves \eqref{graph} by \eqref{invariants}. Increasing $k_i$ by one
+gives forward invariance. Decreasing it by one and taking a convergent
+subsequence gives a preimage in $X(T)$.
+
+Fix $j$. A higher-stage marked word decomposes into stage-$j$
+words separated by zeros. Exactly one of these words is marked,
+and its cut coincides with the overall cut. Higher-stage auxiliary
+words have no marked slots. Any $L_j$ successive digits, allowing
+zero padding at the high end, meet at most two stage-$j$ slots.
+Their values and offsets determine the digits. Thus $\pi_p X(T)$
+has at most
+\[
+   \bigl(1+2L_j(2+r^{N_j})\bigr)^2
+\]
+prefixes of length $L_j$. The logarithm is $o(L_j)$ by
+\eqref{sizes}. Submultiplicativity for the shift-invariant projection
+gives \eqref{xzero} at all lengths.
+
+\smallskip\noindent\emph{The other projection.}
+Pass to a subsequence for which $k_i-\ell_{J_i}$ is constant or
+tends to infinity in absolute value. In the first case the points
+at the marked cuts have a subsequential limit with second coordinate
+in $T$. Moving by a fixed offset, in either direction, acts on that
+coordinate by one of finitely many maps $t\mapsto p^at+u$ in
+\eqref{orbit}, by \eqref{shift}.
+
+In the second case the observed position eventually misses the
+unique marked stage-$j$ word for every fixed $j$. All complete
+stage-$j$ words above it contribute zero modulo $r^{N_j}$. Thus the
+second coordinate of the limit belongs to the compact set
+\[
+ Z=\bigcap_{j\ge1}\left\{t:\ t\bmod r^{N_j}\in
+ \{0\}\cup\{D_p^v B_j\bmod r^{N_j}:0\le v<L_j\}\right\}.
+\]
+It has upper box dimension zero by \eqref{sizes} and
+$N_{j+1}/N_j\to1$. This proves \eqref{orbit}.
+All the maps in that union are isometries of $\Z_r$.
+Now use countable stability of Hausdorff dimension, \eqref{graph}
+and \eqref{lift}.
+\end{proof}
+
+\section{Exact formulas in coprime bases}\label{masks}
+
+Here $r=q$ and $s=1$. Put $a=\log_R p$ and $b=\log_R q$.
+A set of digit sequences is \emph{closed under erasing digits} if
+replacing the digits on any set of positions by zeros, leaving all
+other positions unchanged, preserves membership.
+
+\begin{theorem}\label{masksThm}
+For each $0<\alpha<1$ there is a compact $X$ with $D_pX=X$ and
+$h_p(X)=0$ that works simultaneously for the following sets $Y$.
+Let $B\subseteq\Z_q$ be nonempty and compact, closed under erasing
+digits, with $D_qB=B$ in $\Z_q$. Write $\beta=\HH B$ in the native
+metric and $Y=\Z_p\times B$. Then $D_qY=Y$ and
+\begin{align}
+  \HH X&=b\alpha,\qquad \HH Y=a+b\beta,\label{single}\\
+  \HH(X\cap Y)&=b\alpha\beta,\qquad
+  \HH(X+Y)=a+b(\alpha+\beta-\alpha\beta).\label{pair}
+\end{align}
+\end{theorem}
+
+For $0<\beta<1$ the excess in \eqref{intq} and the deficit in
+\eqref{sumq} both equal
+$b\min\{\alpha\beta,(1-\alpha)(1-\beta)\}>0$.
+In particular, take $B$ to be the union of the sequences supported
+on even positions and those supported on odd positions, allowing all
+digits on the given parity class. Here $\beta=1/2$ by counting and
+uniform choice of free digits. Taking $\alpha=1/2$ proves the
+coprime assertion of Theorem~\ref{neg}. For the full shift on any
+$k$ digits including zero, $\beta=\log_q k$. With $p=2,q=3$,
+alphabet $\{0,1\}$ and $\alpha=1-\beta$ we obtain \eqref{six}.
+Both examples satisfy $D_qB=B$.
+
+\subsection{Two dimension comparisons}
+In a native base-$q$ metric write $N_n(F)$ for the number of
+depth-$n$ cylinders meeting $F$. For any nonempty compact subshift
+$B$ we have
+\begin{equation}\label{entcount}
+ \HH B=\Bd B=\lim_n\frac{\log N_n(B)}{n\log q}.
+\end{equation}
+The limit exists by submultiplicativity and gives the upper bound.
+If the Hausdorff dimension were smaller, choose $t$ strictly between
+the two values and cover $B$ by a finite collection of cylinders of
+positive lengths with $\sum_w q^{-t|w|}<1$. This uses compactness
+and the fact that cylinders are open. Shift invariance allows every
+sequence in $B$ to be parsed successively into these words. The
+total weight of all finite concatenations, counting multiplicities,
+is finite by the geometric series. Stopping at the first total
+length at least $n$ overshoots $n$ by a bounded amount. Thus
+$N_n(B)=O(q^{tn})$, a contradiction.
+
+We shall use the standard product inequalities in the maximum
+metric for nonempty compact sets,
+\begin{equation}\label{product}
+ \HH E+\HH F\le\HH(E\times F)\le\HH E+\UB F .
+\end{equation}
+The lower bound follows by taking products of Frostman measures
+with exponents below the dimensions, using a point mass for a
+zero-dimensional factor. The upper bound follows by covering $F$
+at the scale of each member of a Hausdorff cover of $E$. For completeness,
+on a compact subset of $\Z_q$ the required Frostman bound for
+$t<\HH E$ follows directly on its prefix tree. Give each vertex at
+depth $n$ capacity $q^{-nt}$. The infimum of the costs of cylinder
+covers is positive, since covers of cost tending to zero would have
+mesh tending to zero for $t>0$. In each finite truncation send
+mass to the leaves subject to these capacities. The maximum possible
+mass at a vertex is the smaller of its capacity and the sum of the
+maxima of its children. By induction the maximum at the root equals
+the minimum cost of a cut, hence is bounded away from zero. Normalize,
+place each leaf mass at an extending point and pass to a weak limit.
+This gives cylinder masses $O(q^{-nt})$. In particular
+for any nonempty compact $F\subseteq\Z_q$,
+\begin{equation}\label{fullproduct}
+   \HH(\Z_p\times F)=a+b\,\HH F
+\end{equation}
+in the $R$-adic metric. Indeed a depth-$n$ cylinder in $F$ has
+$p^n$ lifts. For the reverse inequality take Haar measure in the
+first factor and a Frostman measure in the second.
+
+\subsection{Free positions}
+Partition the nonnegative digit positions into consecutive intervals
+of lengths $1,2,3,\ldots$. Let $A$ contain the first
+$\lfloor\alpha j\rfloor$ positions of the interval of length $j$.
+A prefix of length $n$ contains $\alpha n+O(\sqrt n)$ positions
+of $A$ and splits into $O(\sqrt n)$ consecutive pieces wholly
+inside or wholly outside $A$. Let $T\subseteq\Z_q$ have arbitrary
+digits on $A$ and zero digits elsewhere. Counting and uniform
+independent choices on $A$ give $\HH T=\Bd T=\alpha$.
+Choose $X=X(T)$ by Lemma~\ref{prescribe} with $d=1$, and put
+$S=\pi_q X$. This proves the first equality of \eqref{single}, and
+\eqref{fullproduct} gives the second. For $D_qY=Y$ use $D_qB=B$
+and invertibility of $q$ on $\Z_p$ once the removed digit is fixed.
+
+Let $B_A$ and $B_{A^c}$ be the images of $B$ on retaining just
+the indicated positions and zeroing the others. For any
+$\varepsilon>0$, a piece of length $h$ in a sequence from $B$
+has at most $K_\varepsilon q^{(\beta+\varepsilon)h}$ possible
+values by \eqref{entcount} and shift invariance. Multiplying over
+pieces, then letting $\varepsilon$ decrease to zero, gives
+\[
+  \UB B_A\le\alpha\beta,\qquad
+  \UB B_{A^c}\le(1-\alpha)\beta.
+\]
+We have $B\subseteq B_A+B_{A^c}$ by separating the digits.
+Addition is Lipschitz, so \eqref{product}, in either order, implies
+\[
+     \HH B_A=\alpha\beta,\qquad \HH B_{A^c}=(1-\alpha)\beta.
+\]
+Both sets lie in $B$ by hypothesis. Thus $B_A\subseteq T\cap B$.
+Addition on $T\times B_{A^c}$ is an isometry onto its image in
+$T+B$, since the two supports are disjoint. This proves
+\begin{equation}\label{masklower}
+ \HH(S\cap B)\ge\alpha\beta,\qquad
+ \HH(S+B)\ge\alpha+(1-\alpha)\beta .
+\end{equation}
+
+\subsection{Controlling all the extra points}
+We must retain these values after extending the marked graph to an
+invariant set. Fix a single map $f(t)=p^j t+u$ from \eqref{orbit}.
+Write $D f(t)=Et+F$ with $D>0$, $D,E,F$ integers and $(D,q)=1$.
+If $t\in T$ has an inactive piece $[i,i+h)$ and $z=f(t)$, then
+\[
+ D\,\frac{z-[z]_{q,i}}{q^i}\equiv
+       \frac{E[t]_{q,i}+F-D[z]_{q,i}}{q^i}\pmod{q^h}.
+\]
+The right side is an integer of absolute value at most
+$|E|+|F|+D$. The number of possible strings of $z$ on this piece
+is therefore bounded independently of $i,h$.
+
+For $f(T)\cap B$, count the possible $B$-strings on the active
+pieces and use this constant bound elsewhere. For $f(T)+B$,
+allow every digit on active pieces. On inactive pieces combine
+the constant bound with the $B$-count and the two possibilities
+for the incoming carry. As there are $O(\sqrt n)$ pieces, this yields
+\[
+ \UB(f(T)\cap B)\le\alpha\beta,\qquad
+ \UB(f(T)+B)\le\alpha+(1-\alpha)\beta.
+\]
+The set $Z$ from \eqref{orbit} contributes dimension at most zero
+to the intersection and at most $\beta$ to the sum by
+\eqref{product}. Countable stability now gives equality in
+\eqref{masklower} for Hausdorff dimension. Finally,
+\[
+ \pi_q(X\cap Y)=S\cap B,\qquad X+Y=\Z_p\times(S+B).
+\]
+Equations \eqref{lift} and \eqref{fullproduct} prove
+\eqref{pair}, completing Theorem~\ref{masksThm}.
+
+\section{Bases with common prime factors}\label{shared}
+We next prove the general assertion of Theorem~\ref{neg}. Interchange
+the bases if necessary so that $q=rs$ with $r>1$ as in
+Section~\ref{encoding}. We retain $\theta=\log_R r$. We give the
+construction with variable block length to quantify the two effects.
+
+\begin{theorem}\label{mixed}
+For each integer $L\ge1$ put
+\[
+ d=3L,\quad U=r^L,\quad V=r^{2L},\quad S=s^d,\quad Q=q^d=UVS .
+\]
+There are nonempty compact sets with $D_pX=X$, $D_qY=Y$ such that
+\begin{align}
+  x&=2\theta/3,\quad y=1-2\theta/3,\quad
+      \HH(X\cap Y)=\theta/3,\label{sharedint}\\
+  1-\theta/3&\le\HH(X+Y)
+       \le\frac{\log p+d^{-1}\log((U+V)S-1)}{\log R}<1.\label{sharedsum}
+\end{align}
+Thus the deficit in the sum dimension tends to the excess in the
+intersection dimension as $L\to\infty$.
+\end{theorem}
+
+\begin{proof}
+The last strict inequality follows from $U+V<UV$ for $U\ge2$,
+$V=U^2$. The upper endpoint exceeds $1-\theta/3$ by at most
+$(\log 2)/(d\log R)$.
+
+\smallskip\noindent\emph{The second set.}
+Let $B\subseteq\Z_q$ have base-$Q$ digits in $[0,US)$ and put
+\[
+         Y=\pi_q^{-1}\left(\bigcup_{j=0}^{d-1}D_q^j B\right).
+\]
+Here the maps inside the union act on $\Z_q$. Since $D_q^d B=B$,
+the union maps onto itself. For any $y'\in Y$ we may choose a
+digit $e$ such that $e+q\pi_q y'$ lies in the union. Then $e+qy'$
+is a preimage in $Y$.
+
+In the coordinates $(c,t)\in\Z_p\times\Z_r$, the $q$-projection is
+given by the $s$-component of $c$ together with $t$. Suppose a
+$q$-prefix of length $m$ has value $v$. The next block $z\in[0,Q)$
+must satisfy
+\begin{equation}\label{crt}
+                 v+q^m z\equiv c\pmod{s^{m+d}}.
+\end{equation}
+Since $v\equiv c\bmod s^m$ and $(r,s)=1$, this prescribes one
+class for $z$ modulo $S$. As $t$ ranges over its $r^d$ extensions
+to length $m+d$, each representative of this class occurs once
+by the Chinese remainder theorem. Exactly $U$ lie in $[0,US)$.
+
+At depth $n=dk$ the unshifted phase therefore has $(ps)^n U^k$
+cylinders. Give $c$ Haar distribution on $\Z_p$ and choose uniformly
+among the $U$ options at each step. Each such cylinder has mass
+$(ps)^{-n}U^{-k}$ since all choices up to that depth use only
+$c\bmod s^n$. In any other phase there are at most two partial
+end blocks, so the count changes by at most a fixed factor for
+the upper bound. The bounded gaps between depths $dk$ give
+\begin{equation}\label{ysize}
+              \HH Y=\Bd Y=\frac{\log(ps)+d^{-1}\log U}{\log R}
+                  =1-2\theta/3 .
+\end{equation}
+
+\smallskip\noindent\emph{A graph inside the intersection.}
+Use the map $w$ of Lemma~\ref{prescribe} with this $d$. For
+$(w(t),t)$ the right side of \eqref{crt} is already known to the
+required precision from $t\bmod r^m$. At each depth divisible by
+$d$ retain the $U$ extensions giving $z\in[0,US)$. This produces
+a compact $T_1\subseteq\Z_r$ of dimension $(\log_r U)/d=1/3$
+by uniform branching. With $X_1=X(T_1)$ the marked graph lies in
+$X_1\cap Y$ and has dimension $\theta/3$ by \eqref{lift}.
+
+\smallskip\noindent\emph{A second graph to control the sum.}
+Write $\iota(t)\in\Z_q$ for the point with $r$-component $t$ and
+$s$-component zero. Schedule each pair
+$(a,j)\in\Z\times\{0,\ldots,d-1\}$ infinitely often in a sequence.
+At stage $k\ge1$ append at most $d-1$ unrestricted $r$-digits so
+that the current length $n$ satisfies $n+j\equiv0\bmod d$.
+Choose an integer $h\ge k^2(n+1)$. On $[n,n+dh)$ require the $h$
+consecutive length-$d$ blocks of $\iota(p^a t)$ in base $q$ to
+lie in $[0,VS)$. Each block allows exactly $V$ extensions by
+\eqref{crt} with $s$-component zero, since multiplication by $p^a$
+permutes the extensions of the current $r$-prefix onto those of
+its image. Earlier restrictions are preserved.
+
+Call the resulting compact set $T_2$. Up to any depth $l$ the number
+of unrestricted positions is $o(l)$, since each stage adds at least
+$dk^2$ restricted positions and fewer than $d$ unrestricted ones.
+At most one block is unfinished. The log prefix count is
+$(l/d)\log V+o(l)$ and uniform choices give every prefix mass at
+most $\exp(-(l/d)\log V+o(l))$. Thus $\HH T_2=2/3$.
+Put $X_2=X(T_2)$ and $X=X_1\cup X_2$. Lemma~\ref{prescribe} gives
+$x=2\theta/3$. For $X\cap Y$ there are $\exp(o(l))$ possibilities
+for $c\bmod (ps)^l$. In each phase at most $U$ choices remain per
+complete block by \eqref{crt}, up to the bounded cost of the two
+ends. The resulting upper box bound $\theta/3$ matches the graph
+in $X_1\cap Y$. This proves \eqref{sharedint}.
+
+\smallskip\noindent\emph{Upper bound for the sum.}
+By \eqref{product} and \eqref{ysize},
+$\HH(X_1+Y)\le\theta/3+y=1-\theta/3$. The part of $X_2$
+projecting into $Z$ in \eqref{orbit} has upper box dimension zero
+by the count in \eqref{lift}. Its sum with $Y$ has dimension at
+most $y$.
+
+For the other parts, fix $a,u$ in \eqref{orbit} and a phase $j$
+of $Y$. Use the stages assigned to $(a,j)$, at depths $l=n+dh$.
+The $q$-projections of the relevant points in $X_2$, modulo $q^l$,
+are of the form $\iota(p^a t)+\iota(u)$ with $t\in T_2$, plus one
+of $\exp(o(l))$ offsets accounting for the $s$-component of $c$.
+In $\iota(p^at)+D_q^j B$ the initial $n$ digits give at most $q^n$
+possibilities. The following $h$ blocks align with complete blocks
+of the chosen phase by $n+j\equiv0\bmod d$. There are at most
+\[
+              2\bigl((U+V)S-1\bigr)^h
+\]
+possible strings of these blocks. The first carry is zero or one,
+each digit sum before carry is in $[0,(U+V)S-2]$, and no further
+carry occurs. Apply the fixed translate and the offsets to the
+whole sum modulo $q^l$. Each residue has $p^l$ lifts modulo $R^l$.
+As $n/h\to0$, this proves the upper bound in \eqref{sharedsum}
+for the chosen part. The scales may depend on the part. Countable
+stability of Hausdorff dimension suffices.
+
+\smallskip\noindent\emph{Lower bound for the sum.}
+Independently choose $c$ by Haar measure on $\Z_p$ and $t$ by
+the uniform construction of $T_2$. Add to $(w(t),t)$ a point
+$y'\in Y$ with first coordinate $c-w(t)$, choosing the least
+representative in $[0,S)$ of the required class in \eqref{crt}
+at each step of the unshifted phase. This gives a measurable
+choice and the first coordinate of the sum is $c$.
+
+A depth-$l$ cylinder of the sum, $d\mid l$, determines
+$c\bmod(ps)^l$. It also determines $t\bmod r^l$. Indeed if $t$
+is known modulo $r^m$ with $m=0,d,\ldots,l-d$, then $w(t)$ is
+known modulo $s^{m+d}$. Hence the next block of $\pi_q y'$ is
+fixed from the earlier blocks and \eqref{crt}. Subtracting the
+resulting $r$-prefix of $y'$ from that of the sum gives $t$
+modulo $r^{m+d}$. This starts at $m=0$. Each sum cylinder thus
+has mass at most $(ps)^{-l} r^{-2l/3+o(l)}$. This gives the lower
+bound in \eqref{sharedsum} and completes the proof.
+\end{proof}
+
+\section{Information at both ends of a word}\label{words}
+
+Henceforth $p$ and $q$ are coprime. We prove Theorem~\ref{measure}.
+Take the ergodic natural extension of $(\Z_R,D_q,\mu)$. Denote by
+$c_j\in\Z_p$ the first coordinate and by $a_j\in\{0,\dots,q-1\}$
+the digit removed at time $j\in\Z$. The stationary digit process
+is ergodic of entropy rate $h>0$. For $m,L\ge1$ put
+\[
+  W_L=\sum_{j=0}^{L-1}a_jq^j,\qquad
+  C=c_0\bmod p^m,\qquad D=c_L\bmod p^m.
+\]
+We suppress the dependence of the endpoints on $m,L$.
+The relation
+\begin{equation}\label{ends}
+             C=W_L+q^LD\pmod{p^m}
+\end{equation}
+determines either endpoint from the other and the word.
+
+Write $H$ for Shannon entropy in nats. For a finite variable $W$
+and a $\sigma$-field $\mathcal A$ write $\Prb(W\mid\mathcal A)$
+for the conditional probability of its sampled value. Its negative
+logarithm has expectation $H(W\mid\mathcal A)$. If
+$\mathcal A\subseteq\mathcal B$ and $t>0$, then
+\begin{equation}\label{ratio}
+ \Prb\{\Prb(W\mid\mathcal A)> e^t\Prb(W\mid\mathcal B)\}\le e^{-t}.
+\end{equation}
+Given $\mathcal B$, the expected ratio is the sum of the
+$\mathcal A$-probabilities over values of positive
+$\mathcal B$-probability, hence at most one.
+
+\begin{lemma}\label{endpoint}
+As $m\to\infty$ with $L=m$ or $L=\lfloor m\log p/\log q\rfloor$,
+almost surely
+\[
+   -\log\Prb(W_L\mid C)=hL+o(L),\qquad
+   -\log\Prb(W_L\mid D)=hL+o(L).
+\]
+\end{lemma}
+\begin{proof}
+Set $\past_j=\sigma(a_i:i<j)$ and $\fut_j=\sigma(a_i:i\ge j)$.
+The chain rule, \eqref{ends} applied to each initial segment and
+stationarity give
+\[
+ H(W_L\mid\past_0,C)=L H(a_0\mid\past_0,C).
+\]
+Indeed, conditioning on the digits already read makes $C$ and
+$c_j\bmod p^m$ interchangeable. Without $C$ the left side equals
+$Lh$. Including $C$ decreases it by at most $m\log p$. For fixed
+$m$ let $L$ tend to infinity. This gives
+$H(a_0\mid\past_0,C)=h$ and hence equality with $Lh$ for every
+$L$. Reading from the other end gives in exactly the same way
+\[
+ H(W_L\mid\fut_L,D)=L H(a_0\mid\fut_1,c_1\bmod p^m)=Lh .
+\]
+Here the reversed process has the same entropy rate, since reversing
+a finite block preserves its entropy.
+
+Equality when adding conditioning means that the conditional
+distributions agree almost surely, by strict concavity of entropy.
+Thus the two probabilities conditioned on $(\past_0,C)$ and
+$(\fut_L,D)$ equal those conditioned on $\past_0$ and $\fut_L$,
+respectively. This holds simultaneously for all $m,L$. By the
+chain rule for probabilities the corresponding information functions
+are sums of the translates for $j=0,\ldots,L-1$ of
+\[
+ -\log\Prb(a_0\mid\past_0),\qquad
+ -\log\Prb(a_0\mid\fut_1),
+\]
+respectively. Both functions have integral $h$. Birkhoff's theorem
+therefore gives $hL+o(L)$ almost surely for each sum. The same
+holds for $-\log\Prb(W_L)$ by Shannon--McMillan--Breiman
+(see e.g.~\cite{Walters} for the ergodic theory used here).
+
+Apply \eqref{ratio} successively to the trivial field, the field
+of $C$, and the field of $(\past_0,C)$, and likewise at the other
+end. The exceptional probabilities for $t=\varepsilon L$ are
+summable over either sequence of lengths. Borel--Cantelli, followed
+by $\varepsilon\downarrow0$, gives the two conclusions.
+\end{proof}
+
+\section{An alternating walk and a joining on the circle}\label{walk}
+
+We prove the lower bound on $-\log\Prb(C)$ in \eqref{fullinfo}.
+We recall the precise consequence of~\cite[Theorem~1.8]{LMP} that
+will be used. On $\T=\mathbb R/\Z$ let $M_q x=qx\bmod1$.
+Suppose $(x_i)_{i\ge1}$ has a law invariant under simultaneous
+application of $M_q$, with ergodic marginals of entropy bounded
+below by a positive constant. If every initial $n$-tuple has
+entropy equal to the sum of its marginal entropies, this is a
+\emph{joining of full entropy}. For such a joining the $M_q$-entropy
+of the law of $x_1+\cdots+x_n$ tends to $\log q$. Independence of
+the coordinates is not assumed.
+
+\subsection{Restriction to many probable endpoints}
+Take $L=\lfloor m\log p/\log q\rfloor$. Suppose for some
+$0<\delta<1$ that
+\begin{equation}\label{heavy}
+   \Prb(C)\ge p^{-m(1-\delta)}
+\end{equation}
+occurs infinitely often on a set of positive probability.
+Within that set choose $G$ of positive probability where the
+convergences of Lemma~\ref{endpoint} are uniform after division by
+$L$, and where empirical frequencies in the $L$ digits of each
+fixed block converge uniformly to their stationary values.
+This follows from Birkhoff and Egorov, applying the latter to the
+countable list with summably small losses of measure. Only
+occurrences wholly within the word are counted.
+
+Let $A_m$ be the intersection of $G$ with \eqref{heavy}. Along
+an infinite subsequence $\Prb(A_m)\ge m^{-2}$, by Borel--Cantelli.
+Let $\rho$ denote the law of $(C,W_L,D)$ and $\pi$ its law upon
+conditioning on $A_m$ at one of these scales. Then
+\begin{equation}\label{restricted}
+ H_\pi(W_L\mid C)\ge Lh-o(L),\qquad
+ H_\pi(W_L\mid D)\ge Lh-o(L).
+\end{equation}
+Indeed, the relative entropy of $\pi$ with respect to $\rho$ is at
+most $2\log m$ since the likelihood ratio is at most $m^2$.
+By its chain rule the average relative entropy of the conditional
+word laws given $C$ is also at most $2\log m$. Subtract this
+quantity from $\E_\pi[-\log\rho(W_L\mid C)]$, which is $Lh+o(L)$
+by uniformity. This gives the first inequality. The proof with $D$
+is identical.
+
+\subsection{Walking back and forth}
+Use the two endpoint spaces as the two sides of a bipartite graph.
+Start $Z_0$ with law $\pi_C$. From a left vertex sample a word and
+a right vertex using $\pi$ conditioned on $C$. From a right vertex
+sample a word and a left vertex using $\pi$ conditioned on $D$.
+Use fresh randomness given the current vertex. Let $U_i$ be the
+word value on step $i$ and $Z_i$ the new vertex. At every step the
+triple read in left-to-right orientation has law $\pi$, by induction.
+The current vertex is determined by $Z_0$ and the preceding words
+by \eqref{ends}. Therefore for each fixed $n$, writing
+$U^{(n)}=(U_1,\ldots,U_n)$, we have
+\begin{equation}\label{joint}
+ H(U^{(n)}\mid Z_0)\ge nLh-o_n(L)
+\end{equation}
+by the chain rule and \eqref{restricted}. Here and below $o_n(L)/L$
+tends to zero with $n$ fixed.
+
+For even $n$ set $S_n=(-U_1+U_2-\cdots-U_{n-1}+U_n)\bmod q^L$
+with representative in $[0,q^L)$. Before reduction the signed sum
+is congruent to $Z_n-Z_0$ modulo $p^m$, by subtracting the two
+instances of \eqref{ends} at each right vertex. Its absolute value
+is at most $nq^L\le np^m$. Given both endpoints there are at most
+$2n+1$ possible integers in this range with that residue. Since
+$Z_n$ has law $\pi_C$ supported on at most $p^{m(1-\delta)}$
+values by \eqref{heavy},
+\[
+  H(S_n\mid Z_0)\le (1-\delta)m\log p+\log(2n+1).
+\]
+In particular, for fixed even $n$,
+\begin{align}
+ H(U^{(n)}\mid S_n)
+ &\ge H(U^{(n)}\mid Z_0)-H(S_n\mid Z_0)\notag\\
+ &\ge nLh-(1-\delta)m\log p-o_n(L).\label{cond}
+\end{align}
+The first inequality follows by additionally conditioning on $Z_0$
+and using that $S_n$ is determined by the words. It is important
+here to bound the information retained about the words given their
+sum. An upper bound for finite word entropy alone would not give
+the required upper bound after passage to a stationary limit.
+
+
+\subsection{The stationary limit}
+Make an array with one row for every $U_i$ and for every $S_n$ with
+$n$ even. Write each value using $L$ base-$q$ digits, this time
+\emph{most significant first}, and append infinitely many zeros.
+Let $\eta_L$ be the law of this array and $\sigma$ the simultaneous
+left shift. Along a further subsequence let
+\[
+  \frac1L\sum_{j=0}^{L-1}\sigma^j_*\eta_L
+            \ \longrightarrow\ \eta
+\]
+weakly. The countable product is compact metrizable, and the limit
+is stationary by telescoping. For each $U_i$ the limit marginal is
+the reversed digit process, by the block frequencies on $G$. More
+precisely its length-$k$ law is the law of $(a_{k-1},\ldots,a_0)$.
+It is an ergodic factor of the inverse shift on the two-sided
+digit process and has entropy $h$.
+
+For a finite group of rows $A$, let $A_{[i,j)}$ be their digits in
+columns $i$ through $j-1$ and let $h_\eta(A)$ be their entropy rate.
+For any two finite groups $A,B$ of rows, allowing $B$ empty, we have
+\begin{equation}\label{block}
+ \limsup_{L\to\infty}
+ \frac{H_{\eta_L}(A_{[0,L)}\mid B_{[0,L)})}{L}
+              \le h_\eta(A,B)-h_\eta(B)
+\end{equation}
+along this subsequence. Indeed, divide $[0,L)$ into complete blocks
+of length $k$ starting at offset $j$, with fewer than $2k$ digits
+left over in each row. Bound the conditional entropy by the sum of
+the conditional entropies within the blocks, plus at most
+$2k|A|\log q$ for the ends. Average over $0\le j<k$. Every complete
+block now occurs once with weight $1/k$. Add the missing nonnegative
+terms at the last starts to obtain all $L$ starts. After division by
+$L$, concavity of conditional entropy bounds the result by
+\[
+ \frac1k H_{\frac1L\sum_{j=0}^{L-1}\sigma^j_*\eta_L}
+    (A_{[0,k)}\mid B_{[0,k)})+\frac{2k|A|\log q}{L}.
+\]
+Take the limit first in $L$, using continuity on a finite alphabet,
+then in $k$, using the difference of the two block entropy rates.
+This proves \eqref{block}.
+
+Apply \eqref{block} with $A=U^{(n)}$ and $B$ empty. From
+\eqref{joint} and subadditivity over the marginal processes we obtain
+\begin{equation}\label{joining}
+                 h_\eta(U^{(n)})=nh\qquad (n\ge1).
+\end{equation}
+For even $n$ apply it again with $B=S_n$. Equation~\eqref{cond} gives
+\begin{equation}\label{retained}
+ h_\eta(U^{(n)},S_n)-h_\eta(S_n)\ge nh-(1-\delta)\log q.
+\end{equation}
+
+\subsection{Projection to the circle}
+The map $\tau(y)=\sum_{i\ge0}y_i q^{-i-1}\bmod1$ is continuous
+to $\T$ and intertwines $\sigma$ with $M_q$. It preserves entropy
+rates of every finite collection of stationary rows. To see this,
+compare length-$k$ prefixes with the partition of the circle into
+half-open intervals of length $q^{-k}$. In each direction there are
+at most two possibilities per coordinate, allowing for the two
+expansions at endpoints, including zero modulo one. The entropy
+difference is bounded independently of $k$, and the digit partition
+on the circle is generating.
+
+At the start of the finite array $\tau$ sends a word value $U_i$
+to $U_i/q^L\bmod1$. Thus
+\[
+        \tau(S_n)=\sum_{i=1}^{n}(-1)^i\tau(U_i)
+                  \quad\text{in }\T\quad (n\ \text{even}).
+\]
+The relation persists under every shift and in the limit by
+continuity. Hence the projected sum row is a factor of the first
+$n$ projected word rows, and by \eqref{joining},
+$h_\eta(U^{(n)},S_n)=nh$. Now \eqref{retained} implies
+\[
+                 h_\eta(S_n)\le(1-\delta)\log q
+                    \qquad(n\ \text{even}).
+\]
+On the other hand $x_i=(-1)^i\tau(U_i)$ form a joining of full
+entropy by \eqref{joining}, since reflection commutes with $M_q$
+and is invertible. Every marginal is ergodic of entropy $h>0$.
+The theorem of Lindenstrauss, Meiri and Peres gives entropy tending
+to $\log q$ for the partial sums, contradicting the bound along
+the even subsequence. Taking countably many $\delta\downarrow0$
+proves the required almost sure lower bound.
+
+\section{Dimensions and transversality}\label{finish}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{measure}]
+For any random variable $V_m$ taking at most $b^m$ values,
+\[
+ \Prb\{-\log\Prb(V_m)>m(\log b+\varepsilon)\}
+       \le e^{-m\varepsilon}
+\]
+by summing over the small atoms. With $b=p$ this gives the upper
+bound for $C=C_m$ by Borel--Cantelli. Together with
+Section~\ref{walk} this proves the first assertion of \eqref{fullinfo}.
+At $L=m$, Bayes' formula reads
+\[
+ -\log\Prb(C_m\mid W_m)
+   =-\log\Prb(C_m)-\log\Prb(W_m\mid C_m)+\log\Prb(W_m).
+\]
+The last two terms sum to $o(m)$ almost surely by
+Lemma~\ref{endpoint} and Shannon--McMillan--Breiman. This proves
+\eqref{fullinfo}. The pair $(C_m,W_m)$ specifies precisely the
+depth-$m$ cylinder. Its information is $m(\log p+h)+o(m)$.
+
+For the convolution let $A,B$ be independent with the stated laws
+and fix a unit $u$. Put
+\[
+ T_m=(A+uB)\bmod R^m,\qquad
+ P_m=(A\bmod p^m,B\bmod q^m).
+\]
+Given $P_m$, the other two residues $A\bmod q^m$ and $B\bmod p^m$
+are conditionally independent and correspond bijectively to $T_m$
+by the Chinese remainder theorem. Applying \eqref{fullinfo} in
+both orders gives
+\[
+            -\log\Prb(T_m\mid P_m)=m\log R+o(m)
+               \quad\text{almost surely}.
+\]
+Use \eqref{ratio} with the trivial field and the field of $P_m$,
+then Borel--Cantelli, for the matching lower bound on
+$-\log\Prb(T_m)$. The small atom bound with $b=R$ gives the upper
+bound. This proves exact dimensionality for each fixed $u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pos}]
+At depth $m$, $Y$ meets at most
+$p^m\exp(mh_q(Y)+o(m))$ cylinders. For the reverse dimension estimate take
+an ergodic invariant measure of maximal entropy on $\pi_q Y$.
+For clarity, existence follows from the variational principle and
+upper semicontinuity of the entropy rate on a finite-alphabet
+subshift, since that rate is the infimum of normalized block
+entropies. An ergodic component attaining the maximum may be taken
+by the entropy decomposition formula.
+
+Lift this measure to a probability on $Y$ by approximating it by
+finite atomic measures, lifting the atoms and passing to a weak
+limit. Ces\`aro averages of the iterates under $D_q$ have an
+invariant limit point with the same projection. Almost every ergodic
+component of this lift still projects to the prescribed measure,
+by extremality of the latter. Theorem~\ref{measure} applied to such a
+component gives the lower bound on $\HH Y$ in \eqref{setdim}.
+Indeed for each smaller exponent one can restrict to a set of
+positive measure where the cylinder mass bound holds from a common
+depth onward. The inequalities $\HH\le\Pk\le\UB$ and the prefix
+count give \eqref{setdim}, including existence of box dimension.
+
+Apply the same argument to $X$. For the intersection, its
+$p$-prefixes come from $X$ and its $q$-prefixes come from $uY+z$.
+The number of the latter is unchanged by the affine bijection.
+Multiplying the two counts bounds the number of depth-$m$ cylinders by
+$\exp(m(h_p(X)+h_q(Y))+o(m))$. By \eqref{setdim} in both orders
+this gives the first assertion of \eqref{trans}, with the empty
+intersection assigned dimension zero. For the sum, convolve the
+two ergodic lifts, multiplying the second by $u$. The resulting
+measure has dimension one by Theorem~\ref{measure} and is supported
+on $X+uY$. This proves the second assertion.
+\end{proof}
+
+\paragraph{Scope.}
+The counterexamples have zero entropy in at least one of the two
+deleted digit processes. For coprime bases Theorem~\ref{pos} shows
+that this feature is necessary for a counterexample. Positive
+Hausdorff dimension alone cannot replace positive digit entropy.
+The arguments leave open here the behaviour for multiplicatively
+independent bases with identical prime divisor sets.
+
+\paragraph{Materials and disclosure.}
+The \href{https://ppadfoot.github.io/digit-deletion-transversality/}{article page}
+and the \href{https://github.com/ppadfoot/digit-deletion-transversality}{source repository}
+provide the source and four finite checks. The proofs do not depend
+on the computations. OpenAI ChatGPT and Codex were used in developing
+the arguments, drafting the text and checking proofs and examples.
+This version is a preprint.
+Contact: \href{mailto:yuzhakovtimofei@gmail.com}{yuzhakovtimofei@gmail.com}.
+
+\small\linespread{1}\selectfont
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{Fur}
+H.~Furstenberg,
+\emph{Intersections of Cantor sets and transversality of semigroups},
+in R.~C.~Gunning (ed.), \emph{Problems in Analysis},
+Princeton Mathematical Series 31, Princeton University Press,
+1970, 41--59.
+\href{https://doi.org/10.1515/9781400869312-004}{Digital edition}.
+
+\bibitem{GMR}
+D.~Glasscock, J.~Moreira and F.~K.~Richter,
+\emph{Additive and geometric transversality of fractal sets in the integers},
+J. Lond. Math. Soc. (2) \textbf{109} (2024), no.~5, e12902,
+\S5.7, Question~5.9.
+\href{https://doi.org/10.1112/jlms.12902}{doi:10.1112/jlms.12902}.
+
+\bibitem{Lagarias}
+J.~C.~Lagarias, \emph{Ternary expansions of powers of 2},
+J. Lond. Math. Soc. (2) \textbf{79} (2009), 562--588.
+\href{https://doi.org/10.1112/jlms/jdn080}{doi:10.1112/jlms/jdn080}.
+
+\bibitem{LMP}
+E.~Lindenstrauss, D.~Meiri and Y.~Peres,
+\emph{Entropy of convolutions on the circle},
+Ann. of Math. (2) \textbf{149} (1999), 871--904, Theorem~1.8.
+\href{https://doi.org/10.2307/121075}{doi:10.2307/121075}.
+
+\bibitem{Walters}
+P.~Walters, \emph{An Introduction to Ergodic Theory},
+Graduate Texts in Mathematics 79, Springer, 1982.
+\href{https://doi.org/10.1007/978-1-4612-5775-2}{doi:10.1007/978-1-4612-5775-2}.
+\end{thebibliography}
+\end{document}

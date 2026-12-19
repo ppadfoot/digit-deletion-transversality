@@ -1,0 +1,61 @@
+{
+  "title": "Transversality for digit deletion on the pq-adic integers: counterexamples and a positive entropy theorem",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Iuzhakov, Timofei"
+    }
+  ],
+  "publication_date": "2026-12-19",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "description": "<p><a href=\"https://ppadfoot.github.io/digit-deletion-transversality/\">Article and abstract</a> · <a href=\"https://ppadfoot.github.io/digit-deletion-transversality/digit-deletion-transversality.pdf\">PDF</a> · <a href=\"https://github.com/ppadfoot/digit-deletion-transversality\">GitHub source and checks</a> · <a href=\"https://ppadfoot.github.io/\">Author website</a></p>\n<p>Glasscock, Moreira and Richter ask in Question 5.9 whether separate invariance under digit deletion forces the expected Hausdorff dimensions of intersections and sumsets in the pq-adic integers. We give simultaneous counterexamples whenever p and q have different sets of prime divisors. The dimensions of the two compact sets add to one, yet the intersection has positive dimension and the sumset has dimension strictly below one.</p><p>For coprime bases we obtain exact formulas for a family that includes the ternary Cantor set in the 3-adic coordinate of the 6-adic integers. The construction encodes arbitrary compact data in one coordinate while the deleted digits in the other have zero entropy.</p><p>For coprime bases, positive entropy in both deleted digit processes gives the intersection bound and full sumset dimension for every unit multiplier. The proof uses an alternating walk on residue classes and the theorem of Lindenstrauss, Meiri and Peres on joinings of full entropy on the circle.</p>\n<p>The 14-page preprint contains the proofs. The source archive includes four supplementary Python checks. OpenAI ChatGPT and Codex assisted with proof development, writing and internal review.</p>\n<p>Трансверсальность при удалении цифр в кольце pq-адических целых чисел. Построены одновременные контрпримеры к обеим частям вопроса 5.9 Гласскока, Морейры и Рихтера. Для взаимно простых оснований доказаны обе оценки при положительной энтропии каждой из двух последовательностей удаляемых цифр.</p>",
+  "keywords": [
+    "digit deletion",
+    "pq-adic integers",
+    "Glasscock Moreira Richter Question 5.9",
+    "Furstenberg transversality",
+    "Hausdorff dimension",
+    "sumsets",
+    "positive entropy",
+    "fractal geometry",
+    "symbolic dynamics",
+    "ergodic theory",
+    "p-adic numbers"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ppadfoot/digit-deletion-transversality",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://ppadfoot.github.io/digit-deletion-transversality/",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1112/jlms.12902",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.2307/121075",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/jlms/jdn080",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ],
+  "doi": "10.5281/zenodo.25409979"
+}

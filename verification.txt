@@ -1,0 +1,36 @@
+
+--- marked_words.py ---
+p=2, q=3, r=3, s=1, C=1, d=3: 30 marked words OK
+p=3, q=2, r=2, s=1, C=1, d=3: 10 marked words OK
+p=4, q=9, r=9, s=1, C=1, d=3: 738 marked words OK
+p=5, q=6, r=6, s=1, C=1, d=3: 222 marked words OK
+p=2, q=6, r=3, s=2, C=1, d=3: 30 marked words OK
+p=6, q=15, r=5, s=3, C=1, d=3: 130 marked words OK
+p=2, q=12, r=3, s=4, C=2, d=4: 30 marked words OK
+p=3, q=36, r=4, s=9, C=2, d=6: 68 marked words OK
+Passed: 1258 marked words in 8 cases, two levels each.
+
+--- masks.py ---
+PASS  Cantor  p=2 q=3 n=11  |T|=27 |B|=2048  maps=4  carries=0,1
+PASS  parity  p=3 q=2 n=13  |T|=64 |B|=191  maps=4  carries=0,1
+PASS  parity  p=3 q=4 n=7  |T|=64 |B|=319  maps=4  carries=0,1
+PASS  no-adjacent  p=3 q=2 n=11  |T|=64 |B|=233  maps=4  carries=0,1
+
+--- shared_primes.py ---
+PASS  p=2 q=6 r=3 s=2 L=1  U=3 V=9  decoded=324
+PASS  p=6 q=15 r=5 s=3 L=1  U=5 V=25  decoded=2500
+PASS  p=5 q=30 r=6 s=5 L=1  U=6 V=36  decoded=5184
+PASS  p=3 q=6 r=2 s=3 L=1  U=2 V=4  decoded=64
+PASS  p=2 q=12 r=3 s=4 L=1  U=3 V=9  decoded=324
+PASS  p=2 q=6 r=3 s=2 L=2  U=9 V=81  decoded=26244
+PASS  p=2 q=3 r=3 s=1 L=1  U=3 V=9  decoded=324
+
+--- walk.py ---
+PASS  p=2 q=3 m=5 L=3  paths=1939  max fiber=4
+PASS  p=3 q=2 m=3 L=4  paths=1939  max fiber=4
+PASS  p=4 q=9 m=5 L=3  paths=1939  max fiber=4
+PASS  p=25 q=6 m=2 L=3  paths=1220  max fiber=1
+PASS  p=6 q=35 m=4 L=2  paths=1939  max fiber=4
+PASS  p=35 q=6 m=2 L=3  paths=1220  max fiber=1
+
+All four finite checks passed. The proofs are in the paper.

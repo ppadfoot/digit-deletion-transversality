@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="204" viewBox="0 0 460 204" role="img" aria-labelledby="title desc">
+<title id="title">Intersection dimension in base six</title>
+<desc id="desc">The actual dimension increases linearly. The proposed bound is zero until alpha equals one half, then increases at double the rate.</desc>
+<rect width="460" height="204" fill="#edf3ee"/>
+<polygon fill="#f3dfc5" points="51,162 239.5,103.5 428,45 239.5,162"/>
+<path d="M51 45H428 M51 103.5H428 M51 162H428 M51 45V162 M239.5 45V162" fill="none" stroke="#a2b7ae"/>
+<polyline points="51,162 239.5,103.5 428,45" fill="none" stroke="#106052" stroke-width="3"/>
+<polyline points="51,162 239.5,162 428,45" fill="none" stroke="#934429" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="239.5" cy="103.5" r="4.5" fill="#106052"/>
+<g font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#173b36">
+<text x="26" y="50">0.307</text>
+<text x="26" y="108">0.153</text>
+<text x="26" y="167">0</text>
+<text x="51" y="185">0</text>
+<text x="239.5" y="185">½</text>
+<text x="428" y="185">1</text>
+<text x="338" y="186">α</text>
+<path d="M51 21H79" stroke="#106052" stroke-width="3"/>
+<path d="M258 21H286" stroke="#934429" stroke-dasharray="7 4" stroke-width="3"/>
+<text x="159" y="26">Intersection dimension</text><text x="351" y="26">Proposed bound</text>
+</g></svg>

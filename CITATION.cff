@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: Please cite this preprint using the preferred citation below.
+title: 'Transversality for digit deletion on the pq-adic integers: counterexamples and a positive entropy theorem'
+authors:
+- family-names: Iuzhakov
+  given-names: Timofei
+version: 1.0.0
+date-released: '2026-12-19'
+url: https://ppadfoot.github.io/digit-deletion-transversality/
+keywords:
+- digit deletion
+- pq-adic integers
+- Glasscock Moreira Richter Question 5.9
+- Furstenberg transversality
+- Hausdorff dimension
+- sumsets
+- positive entropy
+- fractal geometry
+- symbolic dynamics
+- ergodic theory
+- p-adic numbers
+license: CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  authors:
+  - family-names: Iuzhakov
+    given-names: Timofei
+  title: 'Transversality for digit deletion on the pq-adic integers: counterexamples and a positive entropy theorem'
+  version: 1.0.0
+  year: 2026
+  url: https://ppadfoot.github.io/digit-deletion-transversality/
+  notes: Preprint, version 1.0.0, dated 19 December 2026.
+  doi: 10.5281/zenodo.25409979
+doi: 10.5281/zenodo.25409979
