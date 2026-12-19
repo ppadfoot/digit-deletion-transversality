@@ -63,6 +63,10 @@ pdflatex -jobname=digit-deletion-transversality digit_deletion.tex
 
 [Version 1.0.0](https://github.com/ppadfoot/digit-deletion-transversality/releases/tag/v1.0.0) includes the approved PDF, TeX, source ZIP, verification log and SHA256SUMS. Check the original downloads with **sha256sum -c SHA256SUMS** before rebuilding. A local PDF may differ at the byte level with the TeX distribution and build date. The source archive has a separate manifest for its contents.
 
+## Lean formalization (partial)
+
+The [`lean/`](lean/) directory contains a Lean 4 / Mathlib formalization of the setting and the arithmetic core of the proofs. The setting covers the ring $\mathbb Z_R$, the maps $D_c$ and existence of the entropies $h_c$. The arithmetic core covers the marked-word arithmetic of Lemma 2.1 and the carry and counting lemmas of Sections 3–4. It also covers the dimension algebra behind Theorem 1.1 and (1.3), inequality (5.2), the alternating-walk identities and the small-atom and Bayes steps. The dimension theorems themselves are **not** formalized. They depend on Hausdorff dimension constructions in $\mathbb Z_R$ and on ergodic-theoretic results absent from Mathlib, among them Theorem 1.8 of Lindenstrauss, Meiri and Peres. [`lean/README.md`](lean/README.md) lists exactly what is and is not covered.
+
 ## Citation
 
 ~~~bibtex

@@ -1,0 +1,26 @@
+name: Lean formalization
+
+on:
+  push:
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+      - name: Axiom audit
+        working-directory: lean
+        run: |
+          lake env lean Audit.lean | tee audit.txt
+          if grep -q sorryAx audit.txt; then echo "sorryAx found"; exit 1; fi
